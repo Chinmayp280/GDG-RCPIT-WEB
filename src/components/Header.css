@@ -1,0 +1,136 @@
+.nav {
+  height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(4vw, 24px);
+  border-bottom: 1px solid var(--line);
+  gap: 24px;
+  max-width: 1600px;
+  margin: auto;
+}
+
+.brand img {
+  display: block;
+  width: 320px;
+  height: auto;
+  border-radius: 7px;
+}
+
+.nav nav {
+  display: flex;
+  gap: clamp(12px, 1.5vw, 24px);
+  align-items: center;
+}
+
+.nav nav a {
+  position: relative;
+  font-size: 13px;
+  color: #d2ddf7;
+  padding: 6px 2px;
+  white-space: nowrap;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.nav nav a:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 2px;
+}
+
+.nav nav a:hover,
+.nav nav a.active {
+  color: var(--gold);
+}
+
+.nav nav a:hover:after,
+.nav nav a.active:after {
+  transform: scaleX(1);
+}
+
+.nav-join {
+  border: 1px solid #3c5699;
+  border-radius: 50px;
+  padding: 13px 18px;
+  font-size: 13px;
+  white-space: nowrap;
+  background: #131f40;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.nav-join span {
+  color: var(--gold);
+  margin-left: 10px;
+}
+
+.nav-join:hover {
+  border-color: var(--red);
+  background: #e525211f;
+}
+
+.menu {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .nav nav {
+    gap: 16px;
+  }
+
+  .brand img {
+    width: 265px;
+  }
+}
+
+@media (max-width: 680px) {
+  .nav {
+    height: 82px;
+    padding: 0 16px;
+    gap: 10px;
+    position: relative;
+  }
+
+  .brand img {
+    width: 235px;
+  }
+
+  .menu {
+    display: block;
+    margin-left: auto;
+    background: none;
+    border: 1px solid #3c5699;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .nav-join {
+    display: none;
+  }
+
+  .nav nav {
+    display: none;
+    position: absolute;
+    top: 69px;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav nav.open {
+    display: flex;
+  }
+}

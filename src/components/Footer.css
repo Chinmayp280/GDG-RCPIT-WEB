@@ -1,0 +1,118 @@
+footer {
+  max-width: var(--max);
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 24px;
+  padding: 26px 32px 36px;
+  border-top: 1px solid var(--line);
+}
+
+footer p {
+  color: #a9bae0;
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+footer strong {
+  font-size: 14px;
+}
+
+.footer-logo img {
+  display: block;
+  width: 320px;
+  height: auto;
+  border-radius: 7px;
+}
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 50px;
+  border: 1px solid #3c5699;
+  background: var(--panel);
+  font-size: 12px;
+  color: #e3ecff;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, background 0.2s,
+    box-shadow 0.22s;
+}
+
+.social-pill svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.social-pill:hover {
+  transform: translateY(-3px);
+}
+
+.social-pill.instagram:hover {
+  border-color: #ff5e99;
+  box-shadow: 0 8px 20px #ff5e9933;
+  color: #ff9ec3;
+}
+
+.social-pill.linkedin:hover {
+  border-color: #5c94fc;
+  box-shadow: 0 8px 20px #5c94fc33;
+  color: #9fc2ff;
+}
+
+.social-pill.whatsapp:hover {
+  border-color: #43b047;
+  box-shadow: 0 8px 20px #43b04733;
+  color: #8ef582;
+}
+
+.top-link {
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--gold);
+  padding: 8px 12px;
+  border-radius: 50px;
+  border: 1px solid #fbd00044;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.top-link:hover {
+  transform: translateY(-2px);
+  background: #fbd0001a;
+}
+
+@media (max-width: 1000px) {
+  .footer-logo img {
+    width: 265px;
+  }
+}
+
+@media (max-width: 680px) {
+  footer {
+    padding: 20px 17px 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .footer-logo img {
+    width: 245px;
+  }
+
+  .footer-socials {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .top-link {
+    margin-left: 0;
+  }
+}
