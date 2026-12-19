@@ -1,0 +1,55 @@
+// Sample gallery slides extracted from data.js in gdg-rcpit-mario_1.zip
+const PUBLIC = process.env.PUBLIC_URL || '';
+
+export const galleryData = [
+  {
+    id: 'g1',
+    type: 'photo',
+    title: 'Code & Coffee Kickoff',
+    src: `${PUBLIC}/assets/gallery/code-coffee.svg`,
+    location: 'RCPIT Computer Lab 01, Shirpur',
+    date: '2026-09-12',
+    category: 'Workshop',
+    event: 'Code & Coffee',
+    info: 'First hands-on coding sprint with campus builders.',
+    sample: true,
+  },
+  {
+    id: 'g2',
+    type: 'photo',
+    title: 'Campus Build-a-thon Showcase',
+    src: `${PUBLIC}/assets/gallery/buildathon.svg`,
+    location: 'RCPIT Main Auditorium, Shirpur',
+    date: '2026-10-18',
+    category: 'Hackathon',
+    event: 'Build-a-thon',
+    info: 'Teams demoing working prototypes in 24 hours.',
+    sample: true,
+  },
+  {
+    id: 'g3',
+    type: 'photo',
+    title: 'Design Power-Up Session',
+    src: `${PUBLIC}/assets/gallery/design-powerup.svg`,
+    location: 'Seminar Hall B, RCPIT',
+    date: '2026-11-04',
+    category: 'Creative',
+    event: 'Design Power-Up',
+    info: 'Interactive UI systems and Mario-inspired motion workshop.',
+    sample: true,
+  },
+  {
+    id: 'g4',
+    type: 'reel',
+    title: 'Campus Aftermovie Reel',
+    src: `${PUBLIC}/assets/gallery/reel-highlight.svg`,
+    poster: `${PUBLIC}/assets/gallery/reel-highlight.svg`,
+    location: 'RCPIT Campus, Shirpur',
+    date: '2026-11-20',
+    category: 'Community',
+    event: 'Build-a-thon',
+    info: '60-second highlight reel from our campus developer events.',
+    sample: true,
+  },
+];
+
