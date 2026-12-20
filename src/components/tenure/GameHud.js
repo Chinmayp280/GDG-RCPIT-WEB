@@ -7,6 +7,9 @@ export function GameHud({
   sfxEnabled,
   onToggleSfx,
   onHitQuestionBlock,
+  statLabel = 'TENURE',
+  statValue = '2026-27',
+  extraStat,
 }) {
   const formattedCoins = String(coins).padStart(2, '0');
 
@@ -14,8 +17,8 @@ export function GameHud({
     <div className="mario-hud" role="region" aria-label="Game status bar">
       <div className="mario-hud-stats">
         <div className="hud-stat">
-          <span className="hud-label">TENURE</span>
-          <span className="hud-value">2026-27</span>
+          <span className="hud-label">{statLabel}</span>
+          <span className="hud-value">{statValue}</span>
         </div>
 
         <div className="hud-stat">
@@ -30,6 +33,13 @@ export function GameHud({
           <span className="hud-label">WORLD</span>
           <span className="hud-value">{worldLabel}</span>
         </div>
+
+        {extraStat && (
+          <div className="hud-stat">
+            <span className="hud-label">{extraStat.label}</span>
+            <span className="hud-value hud-value--gold">{extraStat.value}</span>
+          </div>
+        )}
       </div>
 
       <div className="hud-actions">

@@ -5,10 +5,10 @@ import './Header.css';
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', href: '#top' },
   { id: 'about', label: 'About', href: '#about' },
-  { id: 'team', label: 'The team', href: '#team' },
+  { id: 'team', label: 'Team', href: '#team' },
   { id: 'events', label: 'Events', href: '#events' },
-  { id: 'upcoming', label: 'Upcoming events', href: '#upcoming' },
-  { id: 'tenures', label: 'Tenures', href: '#tenures' },
+  { id: 'upcoming', label: 'Upcoming Events', href: '#upcoming' },
+  { id: 'tenures', label: 'Tenure', href: '#tenures' },
   { id: 'photos', label: 'Photos', href: '#photos' },
   { id: 'game', label: 'Mini game', href: '#game' },
 ];
