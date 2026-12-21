@@ -3,7 +3,17 @@ import SvgSymbols from './components/SvgSymbols';
 import Header from './components/Header';
 import Home from './components/Home';
 import About from './components/About';
+import { EventsSection, TeamSection } from './components/TeamEvents';
 import Footer from './components/Footer';
+
+const PAGE_TABS = new Set(['home', 'about', 'team', 'events']);
+
+const PAGE_TITLES = {
+  home: 'GDG on Campus RCPIT',
+  about: 'About · GDG on Campus RCPIT',
+  team: 'Team · GDG on Campus RCPIT',
+  events: 'Events · GDG on Campus RCPIT',
+};
 
 const HASH_TO_TAB = {
   top: 'home',
@@ -33,7 +43,7 @@ const TAB_TO_HASH = {
 function getTabFromHash() {
   const raw = (window.location.hash || '#top').slice(1).toLowerCase();
   const mapped = HASH_TO_TAB[raw] || 'home';
-  return mapped === 'home' || mapped === 'about' ? mapped : 'home';
+  return PAGE_TABS.has(mapped) ? mapped : 'home';
 }
 
 function App() {
@@ -48,13 +58,17 @@ function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
+  useEffect(() => {
+    document.title = PAGE_TITLES[activeTab] || 'GDG on Campus RCPIT';
+  }, [activeTab]);
+
   const handleNavigate = (tab) => {
     const hash = TAB_TO_HASH[tab] || 'top';
     if (window.location.hash !== `#${hash}`) {
       window.history.pushState(null, '', `#${hash}`);
     }
 
-    if (tab === 'home' || tab === 'about') {
+    if (PAGE_TABS.has(tab)) {
       setActiveTab(tab);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -74,6 +88,8 @@ function App() {
       <main id="main">
         {activeTab === 'home' && <Home onExploreAbout={() => handleNavigate('about')} />}
         {activeTab === 'about' && <About />}
+        {activeTab === 'team' && <TeamSection />}
+        {activeTab === 'events' && <EventsSection />}
       </main>
       <Footer onBackToHome={() => handleNavigate('home')} />
     </>
