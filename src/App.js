@@ -4,8 +4,19 @@ import Header from './components/Header';
 import Home from './components/Home';
 import About from './components/About';
 import Tenure from './components/tenure/Tenure';
+import { EventsSection, TeamSection } from './components/TeamEvents';
 import Footer from './components/Footer';
 import { galleryData } from './data/galleryData';
+
+const PAGE_TITLES = {
+  home: 'GDG on Campus RCPIT',
+  about: 'About · GDG on Campus RCPIT',
+  team: 'Team · GDG on Campus RCPIT',
+  events: 'Events · GDG on Campus RCPIT',
+  tenures: 'Tenures · GDG on Campus RCPIT',
+  photos: 'Photos · GDG on Campus RCPIT',
+  game: 'Mini Games · GDG on Campus RCPIT',
+};
 
 const HASH_TO_TAB = {
   top: 'home',
@@ -37,7 +48,7 @@ const TAB_TO_HASH = {
   game: 'game',
 };
 
-const ACTIVE_TABS = new Set(['home', 'about', 'tenures', 'photos', 'game']);
+const ACTIVE_TABS = new Set(['home', 'about', 'team', 'events', 'tenures', 'photos', 'game']);
 
 function getTabFromHash() {
   const raw = (window.location.hash || '#top').slice(1).toLowerCase();
@@ -522,6 +533,10 @@ function App() {
     };
   }, []);
 
+  useEffect(() => {
+    document.title = PAGE_TITLES[activeTab] || 'GDG on Campus RCPIT';
+  }, [activeTab]);
+
   const handleNavigate = (tab) => {
     const hash = TAB_TO_HASH[tab] || 'top';
     if (window.location.hash !== `#${hash}`) {
@@ -546,8 +561,15 @@ function App() {
       <SvgSymbols />
       <Header activeTab={activeTab} onNavigate={handleNavigate} />
       <main id="main">
-        {activeTab === 'home' && <Home onExploreAbout={() => handleNavigate('about')} />}
+        {activeTab === 'home' && (
+          <Home
+            onExploreAbout={() => handleNavigate('about')}
+            onMeetPlayers={() => handleNavigate('team')}
+          />
+        )}
         {activeTab === 'about' && <About />}
+        {activeTab === 'team' && <TeamSection />}
+        {activeTab === 'events' && <EventsSection />}
         {activeTab === 'tenures' && <Tenure />}
         {activeTab === 'photos' && <PhotosSection />}
         {activeTab === 'game' && <MiniGameSection />}
