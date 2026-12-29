@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b142b" />
+    <meta
+      name="description"
+      content="GDG on Campus RCPIT Shirpur — a community of student builders."
+    />
+    <title>GDG RCPIT | Level Up Together</title>
+    <link rel="icon" type="image/svg+xml" href="assets/gdg-logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="/src/main.jsx"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="gold" x2=".8" y2="1">
+          <stop stop-color="#fff6a1" />
+          <stop offset=".44" stop-color="#ffc52d" />
+          <stop offset="1" stop-color="#ef871b" />
+        </linearGradient>
+        <linearGradient id="red" x2=".7" y2="1">
+          <stop stop-color="#ff7770" />
+          <stop offset=".5" stop-color="#f43b30" />
+          <stop offset="1" stop-color="#a91420" />
+        </linearGradient>
+        <linearGradient id="green" x2=".7" y2="1">
+          <stop stop-color="#c4ff80" />
+          <stop offset=".4" stop-color="#44cc57" />
+          <stop offset="1" stop-color="#087d44" />
+        </linearGradient>
+        <linearGradient id="blue" x2=".7" y2="1">
+          <stop stop-color="#8ac7ff" />
+          <stop offset=".5" stop-color="#4285f4" />
+          <stop offset="1" stop-color="#1849a9" />
+        </linearGradient>
+        <symbol id="star" viewBox="0 0 160 160">
+          <path
+            d="M80 9 99 55 149 60 111 93 121 144 80 119 37 144 48 93 10 60 61 55Z"
+            fill="#a75b13"
+            stroke="#6f3810"
+            stroke-width="6"
+            stroke-linejoin="round"
+            transform="translate(0 5)"
+          />
+          <path
+            d="M80 5 99 51 149 56 111 89 121 140 80 115 37 140 48 89 10 56 61 51Z"
+            fill="url(#gold)"
+            stroke="#ffe88b"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M63 65v19m34-19v19"
+            stroke="#3b2b23"
+            stroke-width="9"
+            stroke-linecap="round"
+          />
+          <path
+            d="m80 18-15 37-38 6"
+            fill="none"
+            stroke="#fffad3"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="mushroom" viewBox="0 0 160 160">
+          <path
+            d="M46 83h68v36q0 26-34 26t-34-26Z"
+            fill="#ffe3b7"
+            stroke="#754735"
+            stroke-width="4"
+          />
+          <path
+            d="M10 82Q10 14 80 12q70 2 70 70 0 16-22 20H32Q10 98 10 82Z"
+            fill="url(#red)"
+            stroke="#992326"
+            stroke-width="4"
+          />
+          <ellipse cx="80" cy="53" rx="31" ry="30" fill="#fff5d9" />
+          <path
+            d="M19 46q25-13 27 15T15 86m126-40q-25-13-27 15t31 25"
+            fill="#fff5d9"
+          />
+          <path
+            d="M64 114v14m32-14v14"
+            stroke="#3e302b"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <path
+            d="M45 23q-17 7-23 23"
+            stroke="#ffada1"
+            stroke-width="6"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="block" viewBox="0 0 160 160">
+          <path
+            d="m16 32 33-20h97v98l-28 35H16Z"
+            fill="#9b4c18"
+            stroke="#4a3016"
+            stroke-width="4"
+          />
+          <path d="m16 32 33-20h97l-28 20Z" fill="#ffe994" />
+          <path d="m118 32 28-20v98l-28 35Z" fill="#cf7415" />
+          <rect
+            x="16"
+            y="32"
+            width="102"
+            height="113"
+            rx="8"
+            fill="url(#gold)"
+            stroke="#8a4a12"
+            stroke-width="4"
+          />
+          <rect
+            x="24"
+            y="40"
+            width="86"
+            height="97"
+            rx="4"
+            fill="none"
+            stroke="#fff3ac"
+            stroke-width="3"
+          />
+          <path
+            d="M48 69q0-18 19-18 18 0 18 15 0 10-10 15l-8 6v8m0 14v3"
+            stroke="#7d411a"
+            stroke-width="12"
+            stroke-linecap="square"
+            fill="none"
+          />
+          <path
+            d="M46 65q0-18 19-18 18 0 18 15 0 10-10 15l-8 6v8m0 14v3"
+            stroke="#fff8dc"
+            stroke-width="9"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="shell" viewBox="0 0 160 160">
+          <ellipse cx="80" cy="118" rx="67" ry="26" fill="#69452b" />
+          <path
+            d="M15 113Q20 28 80 25q61 3 65 88Z"
+            fill="url(#green)"
+            stroke="#126238"
+            stroke-width="4"
+          />
+          <path
+            d="m80 30 28 38-28 39-30-39Z M50 68 22 75m86-7 31 7m-59 32v11"
+            fill="none"
+            stroke="#176d3a"
+            stroke-width="5"
+          />
+          <path
+            d="M40 60q14-22 34-23"
+            fill="none"
+            stroke="#b8ffaf"
+            stroke-width="8"
+            stroke-linecap="round"
+          />
+          <ellipse
+            cx="80"
+            cy="120"
+            rx="67"
+            ry="15"
+            fill="#fff2cd"
+            stroke="#9e753b"
+            stroke-width="3"
+          />
+          <ellipse cx="80" cy="123" rx="36" ry="8" fill="#7f502d" />
+        </symbol>
+        <symbol id="coin" viewBox="0 0 160 160">
+          <ellipse cx="90" cy="81" rx="48" ry="66" fill="#a85817" />
+          <ellipse
+            cx="75"
+            cy="80"
+            rx="48"
+            ry="66"
+            fill="url(#gold)"
+            stroke="#ffeb9b"
+            stroke-width="4"
+          />
+          <ellipse
+            cx="75"
+            cy="80"
+            rx="36"
+            ry="53"
+            fill="none"
+            stroke="#d98d23"
+            stroke-width="4"
+          />
+          <rect x="67" y="50" width="16" height="60" rx="5" fill="#ad6319" />
+          <path
+            d="M48 45q7-17 19-19"
+            stroke="#fff8cc"
+            stroke-width="5"
+            fill="none"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="pipe" viewBox="0 0 160 160">
+          <rect
+            x="36"
+            y="51"
+            width="88"
+            height="98"
+            rx="4"
+            fill="url(#green)"
+            stroke="#0a542f"
+            stroke-width="4"
+          />
+          <path
+            d="M50 65v76m59-76v76"
+            stroke="#baffad"
+            stroke-width="7"
+            opacity=".5"
+          />
+          <rect
+            x="19"
+            y="23"
+            width="122"
+            height="42"
+            rx="5"
+            fill="url(#green)"
+            stroke="#0a542f"
+            stroke-width="4"
+          />
+          <path d="M29 32h102" stroke="#baffad" stroke-width="5" />
+          <ellipse
+            cx="80"
+            cy="22"
+            rx="60"
+            ry="14"
+            fill="#083d2a"
+            stroke="#75df7e"
+            stroke-width="5"
+          />
+        </symbol>
+        <symbol id="flower" viewBox="0 0 160 160">
+          <path
+            d="M80 76v63"
+            stroke="#289a45"
+            stroke-width="13"
+            stroke-linecap="round"
+          />
+          <path
+            d="M78 130Q29 134 29 99q37-5 49 31m4-1q49 5 49-30-37-5-49 30"
+            fill="url(#green)"
+            stroke="#177a3c"
+            stroke-width="3"
+          />
+          <ellipse
+            cx="80"
+            cy="55"
+            rx="61"
+            ry="46"
+            fill="url(#red)"
+            stroke="#ae3325"
+            stroke-width="4"
+          />
+          <ellipse cx="80" cy="55" rx="42" ry="32" fill="url(#gold)" />
+          <ellipse cx="80" cy="55" rx="25" ry="24" fill="#fff9dc" />
+          <path
+            d="M72 47v16m16-16v16"
+            stroke="#402c26"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="nav" id="top">
+      <a
+        href="#top"
+        class="brand"
+        data-tab-target="home"
+        aria-label="GDG on Campus RCPIT home"
+        ><img
+          src="assets/gdg-logo.svg"
+          alt="Google Developer Groups On Campus · RCPIT, Shirpur" /></a
+      ><button class="menu" aria-expanded="false" aria-controls="navlinks">
+        Menu <span>☰</span>
+      </button>
+      <nav id="navlinks" aria-label="Main navigation">
+        <a href="#top" data-tab-target="home">Home</a
+        ><a href="#about" data-tab-target="about">About</a
+        ><a href="#team" data-tab-target="team">The team</a
+        ><a href="#events" data-tab-target="events">Events</a
+        ><a href="#upcoming" data-tab-target="upcoming">Upcoming events</a
+        ><a href="#tenures" data-tab-target="tenures">Tenures</a
+        ><a href="#photos" data-tab-target="photos">Photos</a
+        ><a href="#game" data-tab-target="game">Mini game</a>
+      </nav>
+      <a class="nav-join" href="#join" data-tab-target="join"
+        >Join the game <span>↗</span></a
+      >
+    </header>
+    <main id="main">
+      <section
+        class="home-slider-wrap tab-panel"
+        data-tab="home"
+        aria-label="Recent photos and reels slider"
+      >
+        <div class="home-slider" id="home-slider" tabindex="0">
+          <div class="slider-track" id="slider-track"></div>
+          <button
+            type="button"
+            class="slider-arrow prev"
+            id="slider-prev"
+            aria-label="Previous slide"
+          >
+            ‹</button
+          ><button
+            type="button"
+            class="slider-arrow next"
+            id="slider-next"
+            aria-label="Next slide"
+          >
+            ›
+          </button>
+          <div
+            class="slider-dots"
+            id="slider-dots"
+            role="tablist"
+            aria-label="Choose slide"
+          ></div>
+        </div>
+      </section>
+      <section
+        class="hero tab-panel"
+        data-tab="home"
+        aria-labelledby="hero-title"
+      >
+        <div class="hero-grid"></div>
+        <div class="hero-top mono">
+          <span><i class="live-dot"></i> GDG ON CAMPUS · RCPIT</span>
+        </div>
+        <div class="hero-stage">
+          <div class="deck deck-left" aria-hidden="true">
+            <div class="hero-card hc-back" style="--a: #5c94fc; --b: #fbd000">
+              <span>BUILD</span><svg><use href="#block" /></svg><b>BUILDER</b>
+            </div>
+            <div class="hero-card hc-front" style="--a: #ff4b47; --b: #5c94fc">
+              <span>POWER</span><svg><use href="#mushroom" /></svg
+              ><b>POWER UP</b><small>GDG RCPIT</small>
+            </div>
+          </div>
+          <div class="hero-copy">
+            <div class="kicker">
+              <span class="pixel-spark">✦</span> A COMMUNITY OF BUILDERS
+              <span class="pixel-spark">✦</span>
+            </div>
+            <h1 id="hero-title">Level up.<br /><em>Together.</em></h1>
+            <p>
+              Code. Create. Collaborate. Welcome to the next level of campus
+              tech at GDG on Campus, RCPIT Shirpur.
+            </p>
+            <a class="primary" href="#team" data-tab-target="team"
+              ><span class="question-mini">?</span> Meet the players
+              <span>↘</span></a
+            >
+            <div class="hero-hint mono">NO CHEAT CODES. JUST CURIOSITY.</div>
+          </div>
+          <div class="deck deck-right" aria-hidden="true">
+            <div class="hero-card hc-back" style="--a: #fbd000; --b: #ff6b2b">
+              <span>GROW</span><svg><use href="#flower" /></svg><b>CREATOR</b>
+            </div>
+            <div class="hero-card hc-front" style="--a: #43b047; --b: #fbd000">
+              <span>TEAM</span><svg><use href="#star" /></svg><b>SUPER STAR</b
+              ><small>GDG RCPIT</small>
+            </div>
+          </div>
+        </div>
+        <div class="hero-bottom mono">
+          <span
+            ><span class="small-coin"></span> COLLECT SKILLS, NOT JUST
+            POINTS.</span
+          ><a href="#about" data-tab-target="about">EXPLORE ABOUT →</a>
+        </div>
+      </section>
+      <div class="ticker tab-panel" data-tab="home" aria-hidden="true">
+        <span
+          >✦ &nbsp; LEARN &nbsp; · &nbsp; BUILD &nbsp; · &nbsp; SHARE &nbsp; ·
+          &nbsp; LEVEL UP &nbsp; ✦ &nbsp; LEARN &nbsp; · &nbsp; BUILD &nbsp; ·
+          &nbsp; SHARE &nbsp; · &nbsp; LEVEL UP &nbsp;</span
+        >
+      </div>
+      <section
+        class="section about tab-panel"
+        id="about"
+        data-tab="about"
+        hidden
+      >
+        <div>
+          <h2>Good games.<br />Better <em>builders.</em></h2>
+        </div>
+        <div class="about-copy">
+          <p>
+            We're GDG on Campus at R. C. Patel Institute of Technology, Shirpur
+            — a student community for people who love technology, design, and
+            making things happen.
+          </p>
+          <p>
+            From your first line of code to your next big idea, there's a place
+            for you in this world.
+          </p>
+          <div class="chips">
+            <span>Learn together</span><span>Build real projects</span
+            ><span>Meet your people</span>
+          </div>
+        </div>
+        <svg class="about-icon" aria-hidden="true"><use href="#pipe" /></svg>
+      </section>
+      <section class="section team tab-panel" id="team" data-tab="team" hidden>
+        <div id="team-react-root"></div>
+      </section>
+      <section
+        class="section events tab-panel"
+        id="events"
+        data-tab="events"
+        hidden
+      >
+        <div id="events-react-root"></div>
+      </section>
+      <section
+        class="section upcoming-section tab-panel"
+        id="upcoming"
+        data-tab="upcoming"
+        hidden
+        aria-labelledby="upcoming-title"
+      >
+        <div class="section-head">
+          <div>
+            <h2 id="upcoming-title">Upcoming <em>events.</em></h2>
+          </div>
+          <p>
+            Mark your calendar for our upcoming campus workshops, bootcamps, and
+            hackathons.
+          </p>
+        </div>
+        <div id="upcoming-events" class="upcoming-grid"></div>
+      </section>
+      <section
+        class="section tenures-section tab-panel"
+        id="tenures"
+        data-tab="tenures"
+        hidden
+        aria-labelledby="tenures-title"
+      >
+        <div class="section-head">
+          <div>
+            <h2 id="tenures-title">Chapter <em>tenures.</em></h2>
+          </div>
+          <p>
+            Browse each chapter tenure, group photo, and its signature big
+            events.
+          </p>
+        </div>
+        <div
+          class="media-filter-bar"
+          id="tenure-filters"
+          aria-label="Filter by tenure"
+        ></div>
+        <div class="tenures-list" id="tenures-list"></div>
+      </section>
+      <section
+        class="section photos-section tab-panel"
+        id="photos"
+        data-tab="photos"
+        hidden
+        aria-labelledby="photos-title"
+      >
+        <div class="section-head">
+          <div>
+            <h2 id="photos-title">Photos &amp; <em>reels.</em></h2>
+          </div>
+          <p>
+            Browse event photos and video reels with location, date, category,
+            event tag, and short info.
+          </p>
+        </div>
+        <div
+          class="media-filter-bar"
+          id="media-filters"
+          aria-label="Filter photos and reels"
+        ></div>
+        <div class="media-grid" id="media-grid"></div>
+      </section>
+      <section class="section join tab-panel" id="join" data-tab="join" hidden>
+        <div class="join-content">
+          <h2>Ready, player <em>one?</em></h2>
+          <p>Your next adventure starts with a little curiosity.</p>
+          <button class="primary" id="join-button">
+            <span class="question-mini">?</span> I'm interested <span>↗</span>
+          </button>
+          <p class="join-note" id="join-note" role="status">
+            Prototype only — official registration link can be added later.
+          </p>
+        </div>
+        <svg aria-hidden="true"><use href="#star" /></svg>
+      </section>
+      <section
+        class="section game-section tab-panel"
+        id="game"
+        data-tab="game"
+        hidden
+        aria-labelledby="game-title"
+      >
+        <div class="section-head">
+          <div>
+            <h2 id="game-title">Super Mario <em>world.</em></h2>
+          </div>
+          <p>
+            Run front &amp; back, jump up on blocks, crouch or warp down pipes,
+            stomp enemies, and reach the flagpole!
+          </p>
+        </div>
+        <div class="game-shell">
+          <div class="game-hud mono">
+            <span>SCORE <strong id="game-score">00000</strong></span
+            ><span>COINS <strong id="game-coins">00</strong></span
+            ><span>LIVES <strong id="game-lives">♥♥♥</strong></span
+            ><span>BEST <strong id="game-best">00000</strong></span
+            ><span class="game-status" id="game-status">READY</span>
+          </div>
+          <div class="game-stage">
+            <canvas
+              id="mario-game"
+              width="840"
+              height="320"
+              tabindex="0"
+              aria-label="Playable Super Mario platformer game"
+            ></canvas>
+          </div>
+          <div class="game-controls">
+            <button type="button" class="primary" id="game-start">
+              <span class="question-mini">?</span> Start game <span>▶</span>
+            </button>
+            <div class="dpad" role="group" aria-label="Game movement controls">
+              <button
+                type="button"
+                class="game-ctrl-btn"
+                id="btn-left"
+                aria-label="Move back left"
+              >
+                ◀ Back</button
+              ><button
+                type="button"
+                class="game-ctrl-btn"
+                id="btn-up"
+                aria-label="Jump up"
+              >
+                ▲ Up</button
+              ><button
+                type="button"
+                class="game-ctrl-btn"
+                id="btn-down"
+                aria-label="Crouch or enter pipe"
+              >
+                ▼ Down</button
+              ><button
+                type="button"
+                class="game-ctrl-btn"
+                id="btn-right"
+                aria-label="Move front right"
+              >
+                Front ▶
+              </button>
+            </div>
+            <span class="mono game-tip">ARROW KEYS / WASD + SPACE</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-logo">
+        <img
+          src="assets/gdg-logo.svg"
+          alt="Google Developer Groups On Campus RCPIT, Shirpur"
+        />
+      </div>
+      <div>
+        <strong>Made for the builders of RCPIT.</strong>
+        <p>Student community website concept · Mario-inspired fan theme.</p>
+      </div>
+      <div
+        class="footer-socials"
+        id="footer-socials"
+        aria-label="Community social links"
+      ></div>
+      <a href="#top" class="top-link" data-tab-target="home">Back to home ↑</a>
+    </footer>
+    <dialog id="profile-dialog" aria-labelledby="profile-name">
+      <button class="close-dialog" aria-label="Close profile">×</button>
+      <div id="profile-content"></div>
+    </dialog>
+    <noscript
+      ><p class="section">
+        Enable JavaScript to view the interactive team cards.
+      </p></noscript
+    >
+  </body>
+</html>
